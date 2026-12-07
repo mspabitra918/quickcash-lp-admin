@@ -1,0 +1,50 @@
+export type Admin = { id?: string; email: string; [key: string]: unknown };
+
+export type Lead = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  emailHash?: string;
+  phoneE164: string;
+  phoneHash?: string;
+  zip: string;
+  state: string;
+  loanPurpose: string;
+  employmentType: string;
+  housingStatus: string;
+  termsPrivacyConsent: boolean;
+  emailConsent: boolean;
+  tcpaConsent: boolean;
+  consentText?: Record<string, unknown>;
+  consentVersion?: string;
+  consentTimestamp?: string;
+  ipAddress?: string;
+  userAgent?: string;
+  pageUrl?: string;
+  referrer?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  listId?: string;
+  sid?: string;
+  cid?: string;
+  formVersion?: string;
+  isDuplicate: boolean;
+  createdAt: string;
+  updatedAt?: string;
+  dob?: string;
+  monthly_income?: number;
+  monthlyIncome?: number;
+  [key: string]: unknown;
+};
+
+export type LeadPage = { leads: Lead[]; total: number; page: number; limit: number };
+export type DashboardStats = {
+  totalLeads: number;
+  todayLeads: number;
+  duplicateLeads: number;
+  consentRate: number;
+  recentLeads: Lead[];
+  [key: string]: unknown;
+};
