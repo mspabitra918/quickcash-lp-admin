@@ -71,6 +71,21 @@ export default function LeadDetailPage() {
       )
       .finally(() => setLoading(false));
   }, [params.id]);
+
+  // Helper to format digits into (XXX) XXX-XXXX
+  const formatUSPhone = (value: string) => {
+    let digits = value.replace(/\D/g, "");
+    if (digits.startsWith("1") && digits.length > 10) {
+      digits = digits.slice(1);
+    }
+    digits = digits.slice(0, 10);
+
+    if (digits.length === 0) return "";
+    if (digits.length <= 3) return `+1 (${digits}`;
+    if (digits.length <= 6)
+      return `+1 (${digits.slice(0, 3)}) ${digits.slice(3)}`;
+    return `+1 (${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+  };
   return (
     <Shell>
       <Link
@@ -100,7 +115,7 @@ export default function LeadDetailPage() {
                   {lead.firstName} {lead.lastName}
                 </h1>
                 <p className="mt-1 text-sm text-slate-500">
-                  {lead.email} · {lead.phoneE164}
+                  {lead.email} · {formatUSPhone(lead.phoneE164)}
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -123,7 +138,10 @@ export default function LeadDetailPage() {
                 <Field label="First name" value={lead.firstName} />
                 <Field label="Last name" value={lead.lastName} />
                 <Field label="Email address" value={lead.email} />
-                <Field label="Phone number" value={lead.phoneE164} />
+                <Field
+                  label="Phone number"
+                  value={formatUSPhone(lead.phoneE164)}
+                />
                 <Field label="Date of birth" value={lead.dob} />
                 <Field
                   label="Monthly income"

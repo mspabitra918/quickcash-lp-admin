@@ -2,11 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
-* { box-sizing: border-box; }
-body { margin:0; background:#f6faf7; color:#163326; font-family: Arial, Helvetica, sans-serif; }
-button,input,select { font:inherit; }
-button { cursor:pointer; }
-::selection { background:#c9f3d9; color:#104a32; }
-.scrollbar-thin::-webkit-scrollbar { height:6px; width:6px; }
-.scrollbar-thin::-webkit-scrollbar-thumb { background:#d6e5db; border-radius:99px; }
+:root {
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6faf7;
+  color: #163326;
+  font-family: Arial, Helvetica, sans-serif;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+::selection {
+  background: #c9f3d9;
+  color: #104a32;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #d6e5db;
+  border-radius: 99px;
+}
